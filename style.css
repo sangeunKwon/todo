@@ -1,0 +1,392 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* display 값을 지정한 요소도 hidden 속성이면 확실히 숨깁니다. */
+[hidden] {
+  display: none !important;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --text: #111827;
+  --muted: #626a78;
+  --border: #e5e7eb;
+  --accent: #4f46e5;
+  --on-accent: #ffffff;
+  --danger: #dc2626;
+  --warning-bg: #fef3c7;
+  --warning-text: #78350f;
+  --shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 12px 32px rgb(15 23 42 / 0.08);
+  --radius: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic",
+    "Noto Sans KR", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0d12;
+    --surface: #161a22;
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --border: #262c38;
+    --accent: #8b8cff;
+    --on-accent: #0b0d12;
+    --danger: #f87171;
+    --warning-bg: #3b2f0b;
+    --warning-text: #fde68a;
+    --shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 var(--font);
+  word-break: keep-all; /* 한글을 글자 단위가 아니라 어절 단위로 줄바꿈 */
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 레이아웃 ---------- */
+
+.app {
+  width: min(100% - 32px, 560px);
+  margin: 0 auto;
+  padding: 56px 0 64px;
+}
+
+.app-header {
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.today {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* ---------- 입력 ---------- */
+
+.composer {
+  position: relative;
+  border-bottom: 1px solid var(--border);
+}
+
+.new-todo {
+  display: flex;
+  gap: 8px;
+  padding: 14px;
+}
+
+.new-todo input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+
+.new-todo input::placeholder {
+  color: var(--muted);
+}
+
+.new-todo input:focus {
+  outline: none;
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.btn-primary {
+  flex: none;
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* 입력창 아래 구분선 위에 겹쳐 그리는 진행률 막대 */
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+}
+
+.progress-bar {
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+/* ---------- 목록 ---------- */
+
+.todo-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 8px 10px 8px 12px;
+  border-bottom: 1px solid var(--border);
+  animation: todo-in 0.18s ease-out;
+}
+
+.todo-item:last-child {
+  border-bottom: 0;
+}
+
+@keyframes todo-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.todo-check {
+  display: flex;
+  padding: 6px;
+  cursor: pointer;
+}
+
+.todo-toggle {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.todo-title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: color 0.15s;
+}
+
+.todo-item.is-completed .todo-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.todo-edit {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.todo-item.is-editing .todo-title,
+.todo-item.is-editing .todo-actions {
+  display: none;
+}
+
+.todo-actions {
+  display: flex;
+  gap: 2px;
+}
+
+/* 마우스가 있는 기기에서는 항목에 올리거나 포커스했을 때만 버튼을 보여 줍니다. 터치 기기에서는 항상 보입니다. */
+@media (hover: hover) and (pointer: fine) {
+  .todo-actions {
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .todo-item:hover .todo-actions,
+  .todo-item:focus-within .todo-actions {
+    opacity: 1;
+  }
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.icon-btn.is-danger:hover {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+}
+
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.empty {
+  margin: 0;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- 하단 ---------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 12px 10px 16px;
+  font-size: 0.875rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+.filters {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.filters a {
+  display: block;
+  padding: 4px 12px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+.filters a:hover {
+  color: var(--text);
+}
+
+.filters a[aria-current="page"] {
+  font-weight: 600;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.link-btn {
+  padding: 4px 8px;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  color: var(--danger);
+}
+
+@media (max-width: 440px) {
+  .footer {
+    justify-content: center;
+  }
+
+  .count {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ---------- 안내 ---------- */
+
+.notice {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  font-size: 0.875rem;
+  color: var(--warning-text);
+  background: var(--warning-bg);
+  border-radius: 10px;
+}
+
+.hint {
+  margin: 16px 0 0;
+  font-size: 0.8125rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
